@@ -1,13 +1,13 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Py Step Lab · 파이썬 20시간</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Py Step Lab · 파이썬을 사랑하는 시간</title>
 <link rel="stylesheet" href="style.css">
-<header><strong>▸_　Py Step Lab</strong><span id="progress"></span><button id="save">내 코드 저장 ↓</button></header>
-<main><nav><h3>파이썬 20시간</h3><div id="list"></div></nav>
-<div><section id="lesson"></section>
-<section><div class="row"><h2>코드 실습</h2><small id="saved"></small><button id="reset">초기화</button></div>
+<dialog id="gate"><form id="join"><b>PY STEP LAB　/　학생 입장</b><h2>파이썬을 사랑하는 시간</h2><label>학번<input id="sid" required inputmode="numeric" pattern="[0-9]{1,12}" maxlength="12" placeholder="예) 10101"></label><label>이름<input id="student" required maxlength="30" placeholder="이름을 입력하세요"></label><label id="roomLabel">수업 코드<input id="room" maxlength="10" placeholder="선생님이 알려 주신 코드"></label><p id="notice"></p><button class="primary">실습 시작 →</button><a href="teacher.html">교사 대시보드 ↗</a></form></dialog>
+<header><strong>▸_　Py Step Lab</strong><span id="identity"></span><span id="progress"></span><button id="export">결과 파일 ↓</button><button id="logout">나가기</button></header>
+<main><nav><h3>파이썬을 사랑하는 시간</h3><div id="list"></div><div class="contact"><b>김동균 선생님</b><a href="mailto:nabilera1@naver.com">nabilera1@naver.com</a><a href="https://teacher.wikidocs.net" target="_blank" rel="noopener">teacher.wikidocs.net ↗</a></div></nav>
+<div class="questions"><section id="lesson"></section><section id="review"></section></div>
+<section class="practice"><div id="sync" role="status"></div><div class="row"><h2>코드 실습</h2><small id="saved"></small><button id="save">코드 ↓</button><button id="reset">초기화</button></div>
 <div class="editor"><pre id="nums"></pre><textarea id="code" aria-label="파이썬 코드" wrap="off" spellcheck="false" autocapitalize="off"></textarea></div>
 <div class="row"><select id="example" aria-label="실행할 예시"></select><button id="run">▷ 실행 · 한 줄씩 보기</button><button id="grade">전체 채점</button><button id="stop" hidden>중지</button></div>
 <p id="status" role="status"></p><div id="results"></div><pre id="stdout"></pre>
 <div id="trace" hidden><div class="row"><button id="prev">← 이전</button><input id="slider" type="range" min="0" aria-label="실행 단계"><button id="next">다음 →</button></div><p id="step"></p><div class="split"><pre id="lines"></pre><div><b>현재 변수 · 노란색은 변화</b><div id="vars"></div></div></div><small>줄을 실행하기 직전의 값입니다. 다음을 누르면 실행 결과가 반영됩니다. 긴 값은 줄여 표시합니다.</small></div>
-</section><section id="review"></section><footer>작성 내용은 현재 브라우저에 저장됩니다. 공용 PC에서는 파일을 저장한 후 <button id="clear">학습 기록 삭제</button></footer></div></main>
-<script src="lessons.js"></script><script src="examples.js"></script><script src="app.js"></script></html>
-
+<footer>코드는 이 탭에서만 유지됩니다. 종료 전 파일을 저장하세요. <button id="clear">이 탭 기록 지우기</button></footer></section></main>
+<script src="config.js"></script><script src="common.js"></script><script src="lessons.js"></script><script src="examples.js"></script><script src="app.js"></script><script src="student.js"></script></html>

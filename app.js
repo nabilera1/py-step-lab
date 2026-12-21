@@ -1,6 +1,6 @@
-const $=id=>document.getElementById(id),code=$('code'),key='py-step-lab-v1'
+const $=id=>document.getElementById(id),code=$('code'),key='lab-draft-v2'
 let state={},i,L,worker,timer,record
-try{state=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+try{state=JSON.parse(sessionStorage.getItem(key)||'{}')}catch{}
 const fmt=x=>typeof x==='boolean'?(x?'True':'False'):JSON.stringify(x)
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const table=(head,rows)=>'<table><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>'
@@ -10,8 +10,8 @@ function menu(){
  $('list').innerHTML=lessons.map((l,j)=>(j%5?'':'<h4>'+['01 기초 문법','02 제어문','03 데이터 처리','04 응용과 프로젝트'][j/5]+'</h4>')+'<a class="'+(j===i?'active':'')+'" href="#q'+(j+1)+'">'+(state[j]?.done?'✓ ':String(j+1).padStart(2,'0')+' ')+l.title+'</a>').join('')
 }
 function persist(done=false){
- state[i]={code:code.value,done}
- try{localStorage.setItem(key,JSON.stringify(state));$('saved').textContent='이 브라우저에 저장됨'}catch{$('saved').textContent='자동 저장 불가 · 파일로 저장하세요'}
+ state[i]={code:code.value,done:done||!!state[i]?.done}
+ try{sessionStorage.setItem(key,JSON.stringify(state));$('saved').textContent='현재 탭에 저장됨'}catch{$('saved').textContent='자동 저장 불가 · 파일로 저장하세요'}
  menu()
 }
 function halt(msg=''){
@@ -31,7 +31,7 @@ function load(){
  $('review').innerHTML=detail('모범 코드와 해설','<pre>'+esc(L.answer)+'</pre>'+esc(L.note))+'<h3>응용 미션</h3>'+L.challenge+'<p><small>응용은 별도 활동입니다. 원래 풀이를 파일로 저장한 뒤 시도하세요. 자동 채점은 기본 문제 기준입니다.</small></p>'+(i<19?'<a href="#q'+(i+2)+'">다음 수업　→　'+lessons[i+1].title+'</a>':'<b>마지막 점검　함수의 입력, 조건, 반환값을 친구에게 설명해 보세요.</b>')
  $('example').innerHTML=L.cases.map((_,j)=>'<option value="'+j+'">예시 '+(j+1)+'</option>').join('')
  code.value=state[i]?.code??L.starter;$('saved').textContent=state[i]?'이전 풀이 불러옴':''
- extras();clean();window.scrollTo(0,0)
+ extras();clean();document.querySelector(".practice").scrollTop=0;window.scrollTo(0,0)
 }
 function execute(trace){
  clean()
@@ -50,7 +50,7 @@ function execute(trace){
   }
   const count=d.results.filter(x=>x[0]).length
   halt(d.error||(trace?(count?'선택한 예시 통과':'결과를 비교해 보세요.'):count+' / '+tests.length+' 통과'+(count===tests.length?' · 수업 완료!':'')))
-  if(!trace)persist(!d.error&&count===tests.length)
+  if(!trace){persist(!d.error&&count===tests.length);submitGrade(i+1,count,tests.length)}
   if(d.results.length)$('results').innerHTML=table(['입력','내 답','기대값','채점'],d.results.map(([ok,x,y],j)=>[tests[j][0].map(fmt).join(', '),x,y,ok?'통과':'다시']))
   $('stdout').textContent=d.stdout
   if(trace&&d.steps.length){
@@ -90,7 +90,7 @@ code.onkeydown=e=>{
  code.setRangeText(text,code.selectionStart,code.selectionEnd,'end');code.oninput()
 }
 $('reset').onclick=()=>{if(confirm('현재 문제의 작성 코드와 완료 표시를 초기화할까요?')){code.value=L.starter;code.oninput()}}
-$('clear').onclick=()=>{if(confirm('이 브라우저의 20차시 코드와 완료 기록을 모두 지울까요?')){localStorage.removeItem(key);state={};load()}}
+$('clear').onclick=()=>{if(confirm('현재 탭의 20차시 코드와 완료 기록을 모두 지울까요?')){sessionStorage.removeItem(key);state={};load()}}
 $('save').onclick=()=>{
  const a=document.createElement('a')
  a.href=URL.createObjectURL(new Blob([code.value],{type:'text/plain;charset=utf-8'}))

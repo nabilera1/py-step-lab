@@ -1,0 +1,12 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>교사 대시보드 | Py Step Lab</title><link rel="stylesheet" href="style.css">
+<header><strong>▸_　Py Step Lab</strong><a href="index.html">학생 화면 ↗</a><button id="exit">종료</button></header>
+<div class="board"><h1>학습 현황</h1>
+<section>
+<form id="login" class="row"><input required type="email" placeholder="교사 이메일" aria-label="교사 이메일"><input required type="password" placeholder="비밀번호" aria-label="비밀번호"><button class="primary">교사 로그인</button></form>
+<div class="row"><b id="pin"></b><button id="refresh" hidden>새로고침</button><label id="upload">결과 파일 불러오기　<input id="files" type="file" multiple accept=".json"></label></div>
+<small id="message" role="status"></small></section>
+<div class="stats" id="stats"></div>
+<section><div class="row"><input id="find" placeholder="학번 또는 이름 검색" aria-label="학번 또는 이름 검색"><select id="filter" aria-label="차시 선택"><option value="0">전체 차시</option></select><label><input type="checkbox" id="incomplete"> 미완료만</label><button id="csv">CSV 저장 ↓</button></div>
+<p><small>칸은 최고 통과 수입니다. 초록은 완료, 주황은 재도전, · 은 미채점입니다. 행을 눌러 최근 결과를 확인하세요.</small></p>
+<div class="matrix" id="matrix"></div></section><section id="detail" hidden></section></div>
+<script src="config.js"></script><script src="common.js"></script><script src="lessons.js"></script><script src="teacher.js"></script></html>
