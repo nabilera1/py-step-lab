@@ -1,0 +1,13 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Py Step Lab · 파이썬 20시간</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>▸_　Py Step Lab</strong><span id="progress"></span><button id="save">내 코드 저장 ↓</button></header>
+<main><nav><h3>파이썬 20시간</h3><div id="list"></div></nav>
+<div><section id="lesson"></section>
+<section><div class="row"><h2>코드 실습</h2><small id="saved"></small><button id="reset">초기화</button></div>
+<div class="editor"><pre id="nums"></pre><textarea id="code" aria-label="파이썬 코드" wrap="off" spellcheck="false" autocapitalize="off"></textarea></div>
+<div class="row"><select id="example" aria-label="실행할 예시"></select><button id="run">▷ 실행 · 한 줄씩 보기</button><button id="grade">전체 채점</button><button id="stop" hidden>중지</button></div>
+<p id="status" role="status"></p><div id="results"></div><pre id="stdout"></pre>
+<div id="trace" hidden><div class="row"><button id="prev">← 이전</button><input id="slider" type="range" min="0" aria-label="실행 단계"><button id="next">다음 →</button></div><p id="step"></p><div class="split"><pre id="lines"></pre><div><b>현재 변수 · 노란색은 변화</b><div id="vars"></div></div></div><small>줄을 실행하기 직전의 값입니다. 다음을 누르면 실행 결과가 반영됩니다. 긴 값은 줄여 표시합니다.</small></div>
+</section><section id="review"></section><footer>작성 내용은 현재 브라우저에 저장됩니다. 공용 PC에서는 파일을 저장한 후 <button id="clear">학습 기록 삭제</button></footer></div></main>
+<script src="lessons.js"></script><script src="examples.js"></script><script src="app.js"></script></html>
+
